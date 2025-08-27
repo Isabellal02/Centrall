@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Convênios - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset e estilos básicos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #0a192f 0%, #1e3a5f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Container principal */
+        .main-container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Logo e cabeçalho */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0a192f 0%, #1e3a5f 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .logo-section h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0a192f;
+            margin-bottom: 10px;
+        }
+
+        .logo-section p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Formulário */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #0a192f;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1e3a5f;
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #a0aec0;
+        }
+
+        /* Botão */
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, #0a192f 0%, #1e3a5f 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 58, 95, 0.3);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Mensagem de erro */
+        .error-message {
+            background: #fee;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+            border-left: 4px solid #c53030;
+        }
+
+        /* Mensagem de sucesso */
+        .success-message {
+            background: #e0f7e0;
+            color: #2f855a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+            border-left: 4px solid #2f855a;
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e8ed;
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer strong {
+            color: #0a192f;
+            font-weight: 600;
+        }
+
+        /* Responsividade */
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 30px 25px;
+                margin: 20px;
+            }
+            
+            .logo-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .form-group input {
+                padding: 12px 15px;
+            }
+        }
+
+        /* Animação de entrada */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-container {
+            animation: slideIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="logo-section">
+            <div class="logo">
+                <span style="font-size: 2rem; color: white;">🔒</span>
+            </div>
+            <h1>Acesso Restrito</h1>
+            <p>Central de Autorização - Gestão de Convênios</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Usuário</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    required 
+                    placeholder="Digite seu usuário"
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    required 
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" class="btn" id="loginButton">
+                <span id="buttonText">Entrar no Sistema</span>
+                <span class="loading" id="loadingSpinner"></span>
+            </button>
+
+            <div class="error-message" id="errorMessage">
+                Usuário ou senha incorretos. Tente novamente.
+            </div>
+            <div class="success-message" id="successMessage">
+                Login realizado com sucesso!
+            </div>
+        </form>
+
+        <div class="footer">
+            <p><strong>Desenvolvido por:</strong> Isabella Luana Almeida Brandão</p>
+            <p><strong>Setor:</strong> Central De Autorização - Exames</p>
+        </div>
+    </div>
+
+    <script>
+        // Credenciais corretas
+        const CORRECT_USERNAME = "isabella079";
+        const CORRECT_PASSWORD = "Almeida 02!";
+
+        // Elementos do DOM
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginButton = document.getElementById('loginButton');
+        const buttonText = document.getElementById('buttonText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        // Função para mostrar erro
+        function showError() {
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+            usernameInput.style.borderColor = '#c53030';
+            passwordInput.style.borderColor = '#c53030';
+            
+            // Remover estilos de erro após 3 segundos
+            setTimeout(() => {
+                usernameInput.style.borderColor = '#e1e8ed';
+                passwordInput.style.borderColor = '#e1e8ed';
+            }, 3000);
+        }
+
+        // Função para mostrar sucesso
+        function showSuccess() {
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+        }
+
+        // Função para mostrar loading
+        function showLoading() {
+            buttonText.style.display = 'none';
+            loadingSpinner.style.display = 'inline-block';
+            loginButton.disabled = true;
+        }
+
+        // Função para esconder loading
+        function hideLoading() {
+            buttonText.style.display = 'inline-block';
+            loadingSpinner.style.display = 'none';
+            loginButton.disabled = false;
+        }
+
+        // Função para validar login
+        function validateLogin(username, password) {
+            return username === CORRECT_USERNAME && password === CORRECT_PASSWORD;
+        }
+
+        // Event listener para o formulário
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+
+            // Mostrar loading
+            showLoading();
+
+            // Simular verificação (remover timeout em produção)
+            setTimeout(() => {
+                if (validateLogin(username, password)) {
+                    // Login bem-sucedido
+                    showSuccess();
+                    hideLoading();
+                    
+                    // Redirecionar para a página principal (substitua pela URL real)
+                    setTimeout(() => {
+                        window.location.href = 'pagina-principal.html'; // Substitua pela URL da sua página principal
+                    }, 1500);
+                    
+                } else {
+                    // Login falhou
+                    showError();
+                    hideLoading();
+                }
+            }, 1500); // Simular tempo de verificação
+        });
+
+        // Limpar erro quando o usuário começar a digitar
+        usernameInput.addEventListener('input', function() {
+            errorMessage.style.display = 'none';
+            usernameInput.style.borderColor = '#e1e8ed';
+        });
+
+        passwordInput.addEventListener('input', function() {
+            errorMessage.style.display = 'none';
+            passwordInput.style.borderColor = '#e1e8ed';
+        });
+
+        // Foco automático no campo de usuário
+        document.addEventListener('DOMContentLoaded', function() {
+            usernameInput.focus();
+        });
+    </script>
+</body>
+</html>
